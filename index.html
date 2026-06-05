@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lifestyle Barber & Beauty Salon | Leander, TX</title>
+  <meta name="description" content="Leander's destination for premium grooming and modern barbering. Precision fades, tapers, beard services, and salon-quality styling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #f5f5f0;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== GOLD ACCENT COLOR ===== */
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #e4c25a;
+      --gold-dark: #b8962e;
+      --black: #0a0a0a;
+      --black-light: #111111;
+      --black-card: #151515;
+      --text: #f5f5f0;
+      --text-muted: #a0a0a0;
+      --text-dim: #666666;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4, .heading {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .section-subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .gold-accent {
+      color: var(--gold);
+    }
+    .gold-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1rem auto 1.5rem;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 0;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0 2rem;
+      transition: all 0.4s ease;
+      background: transparent;
+    }
+    .nav.scrolled {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: 0.5rem 1.4rem;
+      font-size: 0.72rem;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--text);
+      transition: all 0.3s ease;
+      border-radius: 1px;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 5rem 2rem;
+    }
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 5rem;
+      position: relative;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 30% 50%, rgba(212, 175, 55, 0.04) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 30%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-bg-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.15;
+      mix-blend-mode: luminosity;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    .hero-stars {
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 4px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-stars-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      margin-top: 0.3rem;
+    }
+    .hero-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+    .hero-logo span { color: var(--gold); }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--gold);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+    .hero-text {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 1.5rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+    .hero-availability {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .hero-availability span { color: var(--gold); }
+
+    /* ===== WHY CHOOSE US ===== */
+    .why-choose {
+      background: var(--black-light);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .why-image {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      opacity: 0.9;
+    }
+    .why-content .section-title {
+      text-align: left;
+    }
+    .why-content .gold-divider {
+      margin: 1rem 0 1.5rem;
+    }
+    .why-content .section-subtitle {
+      text-align: left;
+      margin: 0 0 1.5rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .why-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+    .why-emphasis {
+      font-style: italic;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .checklist-item .check {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--black-card);
+      border: 1px solid rgba(212, 175, 55, 0.06);
+      padding: 2.5rem 2rem;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--gold);
+      transition: height 0.4s ease;
+    }
+    .service-card:hover::before { height: 100%; }
+    .service-card:hover {
+      border-color: rgba(212, 175, 55, 0.2);
+      transform: translateY(-4px);
+      background: #1a1a1a;
+    }
+    .service-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(212, 175, 55, 0.08);
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      line-height: 1;
+    }
+    .service-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .service-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .service-price {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== PROFESSIONALS ===== */
+    .professionals {
+      background: var(--black-light);
+    }
+    .pros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .pro-card {
+      text-align: center;
+      background: var(--black-card);
+      border: 1px solid rgba(212, 175, 55, 0.06);
+      padding: 3rem 2rem;
+      transition: all 0.4s ease;
+    }
+    .pro-card:hover {
+      border-color: rgba(212, 175, 55, 0.2);
+      transform: translateY(-4px);
+    }
+    .pro-image {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1.5rem;
+      border: 3px solid rgba(212, 175, 55, 0.15);
+      transition: border-color 0.3s ease;
+    }
+    .pro-card:hover .pro-image { border-color: rgba(212, 175, 55, 0.4); }
+    .pro-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+    }
+    .pro-title {
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .pro-bio {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--black-card);
+      border: 1px solid rgba(212, 175, 55, 0.06);
+      padding: 2.5rem 2rem;
+      transition: all 0.3s ease;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(212, 175, 55, 0.15);
+    }
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-style: italic;
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+    }
+    .testimonial-author {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ===== EXPERIENCE ===== */
+    .experience {
+      background: linear-gradient(135deg, #0a0a0a 0%, #111111 100%);
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .experience::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .experience .section-inner { position: relative; z-index: 2; }
+    .experience-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--text);
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+    }
+    .experience-text {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 550px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ===== HOURS ===== */
+    .hours {
+      background: var(--black-light);
+      text-align: center;
+    }
+    .hours-box {
+      display: inline-block;
+      background: var(--black-card);
+      border: 1px solid rgba(212, 175, 55, 0.08);
+      padding: 3rem 4rem;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      font-size: 1rem;
+      padding: 0.6rem 0;
+    }
+    .hours-row:not(:last-child) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .hours-day { color: var(--text); font-weight: 500; }
+    .hours-time { color: var(--text-muted); font-weight: 300; }
+    .hours-closed { color: var(--gold); font-weight: 600; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      text-align: center;
+      background: linear-gradient(135deg, #0a0a0a 0%, #151515 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-section .section-inner { position: relative; z-index: 2; }
+    .cta-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 0.5rem;
+    }
+    .cta-subtitle {
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #050505;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.06);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-text {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      margin-bottom: 0.25rem;
+    }
+    .footer-phone {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+    .footer-phone:hover { color: var(--gold); }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 968px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .why-image { height: 300px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: rgba(10, 10, 10, 0.98);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 0.9rem; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .pros-grid { grid-template-columns: 1fr; }
+      .checklist { grid-template-columns: 1fr; }
+      .section-title { font-size: 1.8rem; }
+      section { padding: 3.5rem 1.5rem; }
+      .hours-box { padding: 2rem; width: 100%; }
+      .hero { padding: 6rem 1.5rem 4rem; }
+      .nav { padding: 0 1.5rem; }
+      .btn-group { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 320px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .hours-row { flex-direction: column; gap: 0.2rem; text-align: center; }
+      .service-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">LIFESTYLE <span>BARBER</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#hero">Home</a>
+        <a href="#why">Why Us</a>
+        <a href="#services">Services</a>
+        <a href="#professionals">Team</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#hours">Hours</a>
+        <a href="#book" class="btn btn-primary nav-cta">Book Now</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <img
+      src="https://images.unsplash.com/photo-1596727147709-53a9c4b8c97c?w=1600&q=80"
+      alt=""
+      class="hero-bg-image"
+      loading="eager"
+    />
+    <div class="hero-content">
+      <div class="hero-stars">★★★★★</div>
+      <div class="hero-stars-text">Trusted by Local Clients</div>
+      <h1 class="hero-logo reveal">LIFESTYLE <span>BARBER</span></h1>
+      <div class="gold-divider"></div>
+      <p class="hero-tagline reveal reveal-delay-1">"Precision. Style. Confidence."</p>
+      <p class="hero-text reveal reveal-delay-2">
+        Leander's destination for premium grooming and modern barbering. From flawless tapers and skin fades to luxury beard services and salon-quality styling, every appointment is crafted to help you look your absolute best.
+      </p>
+      <p class="hero-availability reveal reveal-delay-3">
+        <span>●</span> Same-Day Appointments Available &bull; Walk-Ins Welcome
+      </p>
+      <div class="btn-group reveal reveal-delay-4">
+        <a href="#book" class="btn btn-primary">Book Your Appointment</a>
+        <a href="tel:+18303302172" class="btn btn-outline">Call Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="why-choose" id="why">
+    <div class="section-inner why-grid">
+      <img
+        src="https://images.unsplash.com/photo-1585747861115-558284e0e5f6?w=800&q=80"
+        alt="Classic barber shop interior and styling"
+        class="why-image reveal-left"
+        loading="lazy"
+      />
+      <div class="why-content">
+        <span class="section-label reveal">More Than A Haircut</span>
+        <h2 class="section-title reveal">Why Choose Us</h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle reveal reveal-delay-1">
+          We don't rush appointments. We focus on detail, precision, and consistency.
+        </p>
+        <p class="why-text reveal reveal-delay-1">
+          Whether you're preparing for a date night, job interview, wedding, or photoshoot — we make you leave looking sharper than you walked in.
+        </p>
+        <p class="why-emphasis reveal reveal-delay-2">
+          "Make you leave looking sharper than you walked in."
+        </p>
+        <div class="checklist reveal reveal-delay-3">
+          <div class="checklist-item"><span class="check">✓</span> Precision Fades &amp; Tapers</div>
+          <div class="checklist-item"><span class="check">✓</span> Expert Beard Grooming</div>
+          <div class="checklist-item"><span class="check">✓</span> Same-Day Availability</div>
+          <div class="checklist-item"><span class="check">✓</span> Friendly Professional Service</div>
+          <div class="checklist-item"><span class="check">✓</span> Family-Friendly Atmosphere</div>
+          <div class="checklist-item"><span class="check">✓</span> Consistent Results Every Visit</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SIGNATURE SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="section-inner">
+      <span class="section-label reveal">Premium Services</span>
+      <h2 class="section-title reveal">Signature Services</h2>
+      <p class="gold-divider"></p>
+      <p class="section-subtitle reveal reveal-delay-1">
+        From classic cuts to complete transformations — every service delivered with precision and pride.
+      </p>
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+          <span class="service-number">01</span>
+          <span class="service-icon">✂️</span>
+          <h3>The Executive Cut</h3>
+          <p>A clean, professional haircut tailored to your style. Perfect for the boardroom or a night out.</p>
+          <span class="service-price">From $35</span>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <span class="service-number">02</span>
+          <span class="service-icon">⚡</span>
+          <h3>Signature Taper Fade</h3>
+          <p>Sharp, clean, and built for compliments. Our signature fade is precision-crafted every time.</p>
+          <span class="service-price">From $40</span>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <span class="service-number">03</span>
+          <span class="service-icon">🧔</span>
+          <h3>Luxury Beard Service</h3>
+          <p>Precision shaping, detailed line work, and premium finishing oils for a beard that commands respect.</p>
+          <span class="service-price">From $25</span>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <span class="service-number">04</span>
+          <span class="service-icon">💇‍♀️</span>
+          <h3>Women's Hair Design</h3>
+          <p>Custom cuts and personalized styling tailored to your unique look and lifestyle.</p>
+          <span class="service-price">From $45</span>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <span class="service-number">05</span>
+          <span class="service-icon">👶</span>
+          <h3>Kids Grooming</h3>
+          <p>Professional cuts delivered with patience, care, and a friendly touch your little one will appreciate.</p>
+          <span class="service-price">From $25</span>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <span class="service-number">06</span>
+          <span class="service-icon">✨</span>
+          <h3>Complete Style Package</h3>
+          <p>Haircut + Beard + Styling — the full treatment. Walk in feeling good, leave feeling unstoppable.</p>
+          <span class="service-price">From $65</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEET THE PROFESSIONALS ===== -->
+  <section class="professionals" id="professionals">
+    <div class="section-inner">
+      <span class="section-label reveal">Expert Barbers</span>
+      <h2 class="section-title reveal">Meet The Professionals</h2>
+      <p class="gold-divider"></p>
+      <p class="section-subtitle reveal reveal-delay-1">
+        Skilled, passionate, and dedicated to your best look.
+      </p>
+      <div class="pros-grid">
+        <div class="pro-card reveal reveal-delay-1">
+          <img
+            src="https://images.unsplash.com/photo-1567894340315-735d7c361db7?w=400&q=80"
+            alt="Alberto — Master Barber"
+            class="pro-image"
+            loading="lazy"
+          />
+          <h3>Alberto</h3>
+          <p class="pro-title">Master Barber</p>
+          <p class="pro-bio">
+            Known for the cleanest tapers and fades in Leander. Alberto's attention to detail and precision technique keeps clients coming back every time.
+          </p>
+        </div>
+        <div class="pro-card reveal reveal-delay-2">
+          <img
+            src="https://images.unsplash.com/photo-1596727147709-53a9c4b8c97c?w=400&q=80"
+            alt="Daniel — Stylist & Barber"
+            class="pro-image"
+            loading="lazy"
+          />
+          <h3>Daniel</h3>
+          <p class="pro-title">Stylist &amp; Barber</p>
+          <p class="pro-bio">
+            Specializes in women's cuts and personalized styling. Daniel's creative eye and passion for the craft ensure every client leaves feeling confident.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-inner">
+      <span class="section-label reveal">Client Reviews</span>
+      <h2 class="section-title reveal">What Our Clients Say</h2>
+      <p class="gold-divider"></p>
+      <p class="section-subtitle reveal reveal-delay-1">
+        Real words from real clients in Leander.
+      </p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Booked an appointment same day and got in quick. Alberto gave me one of the best tapers I've had in a very long time."
+          </p>
+          <p class="testimonial-author">— Jacob C.</p>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Professional service, great atmosphere, and attention to detail. Highly recommend Lifestyle Barber to anyone looking for quality."
+          </p>
+          <p class="testimonial-author">— Marcus T.</p>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Best fade I've gotten in years. Will definitely be back. The whole experience from walk-in to finish was top tier."
+          </p>
+          <p class="testimonial-author">— David R.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THE LIFESTYLE EXPERIENCE ===== -->
+  <section class="experience" id="experience">
+    <div class="section-inner">
+      <span class="section-label reveal">The Lifestyle Experience</span>
+      <p class="experience-quote reveal">
+        "Every cut is performed with precision, professionalism, and pride."
+      </p>
+      <div class="gold-divider"></div>
+      <p class="experience-text reveal reveal-delay-1">
+        Because great grooming isn't just about looking good. It's about showing up with confidence.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== HOURS ===== -->
+  <section class="hours" id="hours">
+    <div class="section-inner">
+      <span class="section-label reveal">Visit Us</span>
+      <h2 class="section-title reveal">Hours</h2>
+      <p class="gold-divider"></p>
+      <div class="hours-box reveal reveal-delay-1">
+        <div class="hours-row">
+          <span class="hours-day">Monday</span>
+          <span class="hours-time">10:00 AM – 8:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Tuesday</span>
+          <span class="hours-time">10:00 AM – 8:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Wednesday</span>
+          <span class="hours-time">10:00 AM – 8:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Thursday</span>
+          <span class="hours-time">10:00 AM – 8:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Friday</span>
+          <span class="hours-time">10:00 AM – 8:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time">9:00 AM – 8:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-time">10:00 AM – 4:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CALL TO ACTION ===== -->
+  <section class="cta-section" id="book">
+    <div class="section-inner">
+      <span class="section-label reveal">Get Started</span>
+      <h2 class="cta-title section-title reveal">Ready For Your Best Look?</h2>
+      <p class="cta-subtitle reveal reveal-delay-1">Book Your Appointment Today</p>
+      <div class="btn-group reveal reveal-delay-2">
+        <a href="#" class="btn btn-primary" onclick="alert('Booking page coming soon! Call (830) 330-2172 to book now.'); return false;">Book Now</a>
+        <a href="tel:+18303302172" class="btn btn-outline">Call Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="section-inner">
+      <p class="footer-logo">LIFESTYLE <span>BARBER</span> <span style="font-size:0.7rem;letter-spacing:2px;font-family:'Inter',sans-serif;font-weight:300;color:#666;">&amp; BEAUTY SALON</span></p>
+      <p class="footer-text">Serving Leander and surrounding communities</p>
+      <p style="margin-top:0.5rem;">
+        <a href="tel:+18303302172" class="footer-phone">(830) 330-2172</a>
+      </p>
+      <p style="margin-top:1.5rem;font-size:0.7rem;color:#444;letter-spacing:0.5px;">
+        &copy; 2025 Lifestyle Barber &amp; Beauty Salon. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // 1. NAVBAR SCROLL EFFECT
+      const navbar = document.getElementById('navbar');
+      let lastScroll = 0;
+      window.addEventListener('scroll', function() {
+        const currentScroll = window.pageYOffset;
+        if (currentScroll > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+        lastScroll = currentScroll;
+      }, { passive: true });
+
+      // 2. MOBILE HAMBURGER
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        navLinks.classList.toggle('open');
+      });
+      // Close menu on link click
+      navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          navLinks.classList.remove('open');
+        });
+      });
+
+      // 3. SCROLL REVEAL (Intersection Observer)
+      const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Optionally unobserve after reveal for performance
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      revealElements.forEach(function(el) {
+        observer.observe(el);
+      });
+
+      // 4. SMOOTH SCROLL FOR ANCHOR LINKS (fallback for browsers)
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            const navHeight = 70;
+            const targetPos = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+            window.scrollTo({
+              top: targetPos,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
